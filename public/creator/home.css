@@ -189,8 +189,8 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
   font-weight: 600;
 }
 
-.home-primary a[aria-current="page"],
-.home-menu-panel a[aria-current="page"] {
+.home-primary a[aria-current],
+.home-menu-panel a[aria-current] {
   color: #ffc2c9;
   background: #392029;
 }
@@ -207,6 +207,10 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
 .home-primary a[href="/account"] {
   background: #a21d32;
   color: #fff;
+}
+
+.home-primary a[href="/account"][aria-current] {
+  box-shadow: inset 0 0 0 1px #ffc2c9;
 }
 
 .home-primary a[href="/account"]:hover {

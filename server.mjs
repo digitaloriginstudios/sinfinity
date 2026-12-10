@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import { connectDatabase } from './src/database.mjs';
 import { previewAccounts } from './src/preview-accounts.mjs';
+import { renderSiteHeader } from './src/site-header.mjs';
 
 const interactivePages = new Set(['/report', '/verify-email']);
 const previewAssets = new Map([
@@ -50,12 +51,40 @@ export function createServer({ accounts } = {}){return http.createServer(async(r
  }
  const asset=assets.get(route) ?? (accounts && previewAssets.get(route));
  if((req.method==='GET'||req.method==='HEAD')&&asset){
- try{const body=await readFile(new URL('./public/'+asset[0],import.meta.url));res.setHeader('Content-Type',asset[1]);res.end(req.method==='HEAD'?undefined:interactive ? body.toString().replace('</body>', '<script src="/creator/accounts.js" defer></script></body>') : body);return;}catch{res.statusCode=503;res.end(JSON.stringify({error:'Preview unavailable'}));return;}
+   try {
+     const [filename, contentType] = asset;
+     let body = await readFile(new URL('./public/' + filename, import.meta.url));
+     res.setHeader('Content-Type', contentType);
+     if (contentType.startsWith('text/html')) {
+       body = renderSiteHeader(body.toString(), route);
+       if (interactive) body = body.replace('</body>', '<script src="/creator/accounts.js" defer></script></body>');
+     }
+     res.end(req.method === 'HEAD' ? undefined : body);
+     return;
+   } catch {
+     res.statusCode = 503;
+     res.end(JSON.stringify({ error: 'Preview unavailable' }));
+     return;
+   }
  }
  if(/^(\/api(?:\/|$)|\/db(?:\/|$)|\/admin(?:\/|$)|\/safety\/moderation\.html$)/.test(route)){res.statusCode=403;res.end(JSON.stringify({error:'Access denied'}));return;}
  res.statusCode=404;
  res.setHeader('Content-Type','text/html; charset=utf-8');
- res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><link rel="stylesheet" href="/creator/home.css"><header class="site-header"><a class="brand" href="/"><img src="/creator/sinfinity-logo.webp" width="783" height="225" alt="Sinfinity home"></a></header><main><h1>Page not found</h1><p>This page is not available.</p><a href="/">Return to homepage</a></main></html>');
+ res.end(req.method === 'HEAD' ? undefined : renderSiteHeader(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Sinfinity</title>
+  <link rel="stylesheet" href="/safety/theme.css">
+  <link rel="stylesheet" href="/creator/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- site-header -->
+<main id="main"><h1>Page not found</h1><p>This page is not available.</p><a href="/">Return to homepage</a></main>
+</body>
+</html>`, route));
 });}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
  const env = process.env;

@@ -3,6 +3,7 @@ import { accountRepository } from './account-repository.mjs';
 import { emailVerification } from './email-verification.mjs';
 import { classifyReport } from './moderation.mjs';
 import { databaseSessionValidator } from './session-repository.mjs';
+import { renderSiteHeader } from './site-header.mjs';
 
 const cookieName = '__Host-sinfinity-session';
 const cookieAttributes = 'Path=/; HttpOnly; Secure; SameSite=Strict';
@@ -56,7 +57,7 @@ async function accountPage(response, page, { status = 200, message = '', input =
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
   response.setHeader('Referrer-Policy', 'same-origin');
   response.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
-  response.end(head ? undefined : html);
+  response.end(head ? undefined : renderSiteHeader(html, '/' + page));
   return true;
 }
 
