@@ -154,3 +154,130 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
 .account-switch {
   margin: 20px 0 0;
 }
+
+.home-header {
+  position: relative;
+  z-index: 2;
+  gap: clamp(12px, 2vw, 28px);
+  padding-block: 12px;
+  background: #151015;
+  border-bottom-color: #473039;
+}
+
+.home-header .brand img {
+  width: clamp(136px, 18vw, 208px);
+}
+
+.home-header .home-primary {
+  margin-inline: auto;
+}
+
+.home-header .home-primary,
+.home-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-primary a,
+.home-actions a,
+.home-menu summary,
+.home-menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.home-primary a[aria-current="page"],
+.home-menu-panel a[aria-current="page"] {
+  color: #ffc2c9;
+  background: #392029;
+}
+
+.home-actions .home-register {
+  background: #a21d32;
+  color: #fff;
+}
+
+.home-primary a:hover,
+.home-actions a:hover,
+.home-menu-panel a:hover {
+  background: #392029;
+}
+
+.home-actions .home-register:hover {
+  background: #bd2942;
+}
+
+.home-menu {
+  position: relative;
+}
+
+.home-menu summary {
+  gap: 8px;
+  border: 1px solid #634a56;
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-menu summary:hover,
+.home-menu[open] summary {
+  background: #392029;
+}
+
+.home-header nav.home-menu-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(470px, calc(100vw - 32px));
+  max-height: 70vh;
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid #634a56;
+  border-radius: 12px;
+  background: #1c131a;
+  box-shadow: 0 14px 32px #0009;
+}
+
+.home-menu-panel p {
+  margin: 4px 12px 6px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.home-menu-panel a {
+  padding-block: 6px;
+}
+
+@media (max-width: 760px) {
+  .home-header .home-primary,
+  .home-actions {
+    display: none;
+  }
+
+  .home-header nav.home-menu-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .home-header nav.home-menu-panel {
+    grid-template-columns: 1fr;
+  }
+}
