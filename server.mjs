@@ -2,6 +2,10 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 const assets=new Map([
+ ['/privacy',['creator/privacy.html','text/html; charset=utf-8']],
+ ['/account-safety',['creator/account-safety.html','text/html; charset=utf-8']],
+ ['/guidelines',['creator/guidelines.html','text/html; charset=utf-8']],
+ ['/report',['creator/report.html','text/html; charset=utf-8']],
  ['/register',['creator/register.html','text/html; charset=utf-8']],
  ['/login',['creator/login.html','text/html; charset=utf-8']],
  ['/profile',['creator/profile.html','text/html; charset=utf-8']],
