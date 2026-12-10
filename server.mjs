@@ -16,6 +16,7 @@ const assets=new Map([
  ['/creator/index.html',['creator/index.html','text/html; charset=utf-8']],
  ['/home.css',['creator/home.css','text/css; charset=utf-8']],
  ['/creator/home.css',['creator/home.css','text/css; charset=utf-8']],
+ ['/creator/sinfinity-hero.png',['creator/sinfinity-hero.png','image/png']],
  ['/safety/theme.css',['safety/theme.css','text/css; charset=utf-8']],
  ['/safety/shield.svg',['safety/shield.svg','image/svg+xml']]
 ]);
