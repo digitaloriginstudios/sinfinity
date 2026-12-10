@@ -11,6 +11,7 @@ const assets=new Map([
  ['/profile',['creator/profile.html','text/html; charset=utf-8']],
  ['/videos',['creator/videos.html','text/html; charset=utf-8']],
  ['/safety/avatar.svg',['safety/avatar.svg','image/svg+xml']],
+ ['/index.html',['creator/index.html','text/html; charset=utf-8']],
  ['/',['creator/index.html','text/html; charset=utf-8']],
  ['/creator/index.html',['creator/index.html','text/html; charset=utf-8']],
  ['/home.css',['creator/home.css','text/css; charset=utf-8']],
@@ -24,10 +25,15 @@ export function createServer(){return http.createServer(async(req,res)=>{
  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
  res.setHeader('Content-Type','application/json');
  if(req.method==='GET'&&req.url==='/health'){res.end(JSON.stringify({status:'ok',publicLaunch:false}));return;}
- const asset=assets.get(req.url);
+ const pathname=(req.url||'/').split('?')[0];
+ const route=pathname==='/'?'/':pathname.replace(/\/+$/,'');
+ const asset=assets.get(route);
  if((req.method==='GET'||req.method==='HEAD')&&asset){
  try{const body=await readFile(new URL('./public/'+asset[0],import.meta.url));res.setHeader('Content-Type',asset[1]);res.end(req.method==='HEAD'?undefined:body);return;}catch{res.statusCode=503;res.end(JSON.stringify({error:'Preview unavailable'}));return;}
  }
- res.statusCode=403;res.end(JSON.stringify({error:'Service unavailable pending safety review'}));
+ if(/^(\/api(?:\/|$)|\/db(?:\/|$)|\/admin(?:\/|$)|\/safety\/moderation\.html$)/.test(route)){res.statusCode=403;res.end(JSON.stringify({error:'Access denied'}));return;}
+ res.statusCode=404;
+ res.setHeader('Content-Type','text/html; charset=utf-8');
+ res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><main><h1>Page not found</h1><p>This page is not available.</p><a href="/">Return to homepage</a></main></html>');
 });}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)createServer().listen(Number(process.env.PORT||3000),'0.0.0.0');
