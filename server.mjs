@@ -21,6 +21,9 @@ const assets=new Map([
  ['/videos',['creator/videos.html','text/html; charset=utf-8']],
  ['/creator-portal',['creator/creator-portal.html','text/html; charset=utf-8']],
  ['/live-cams',['creator/live-cams.html','text/html; charset=utf-8']],
+ ['/creator/live-cams.css',['creator/live-cams.css','text/css; charset=utf-8']],
+ ['/creator/live-cams.js',['creator/live-cams.js','text/javascript; charset=utf-8']],
+ ['/creator/live-portraits.webp',['creator/live-portraits.webp','image/webp']],
  ['/image-hub',['creator/image-hub.html','text/html; charset=utf-8']],
  ['/legal-and-safety',['creator/legal-and-safety.html','text/html; charset=utf-8']],
  ['/account',['creator/account.html','text/html; charset=utf-8']],
@@ -46,6 +49,9 @@ export function createServer({ accounts } = {}){return http.createServer(async(r
  const route=pathname==='/'?'/':pathname.replace(/\/+$/,'');
  if (accounts && await accounts(req,res,route)) return;
  const interactive = accounts && interactivePages.has(route);
+ if (route === '/live-cams') {
+   res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+ }
  if (interactive) {
    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
  }
