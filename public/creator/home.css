@@ -169,11 +169,8 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
 }
 
 .home-header .home-primary {
-  margin-inline: auto;
-}
-
-.home-header .home-primary {
   display: flex;
+  margin-inline-start: auto;
   align-items: center;
   gap: 6px;
 }
@@ -203,6 +200,19 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
   background: #392029;
 }
 
+.home-menu {
+  display: none;
+}
+
+.home-primary a[href="/account"] {
+  background: #a21d32;
+  color: #fff;
+}
+
+.home-primary a[href="/account"]:hover {
+  background: #bd2942;
+}
+
 .home-menu summary {
   gap: 8px;
   border: 1px solid #634a56;
@@ -220,7 +230,7 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
 }
 
 .home-header nav.home-menu-panel {
-  display: grid;
+  display: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   position: absolute;
@@ -238,6 +248,10 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
   box-shadow: 0 14px 32px #0009;
 }
 
+.home-header .home-menu[open] .home-menu-panel {
+  display: grid;
+}
+
 .home-menu-panel a {
   padding-block: 6px;
 }
@@ -247,6 +261,9 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
     display: none;
   }
 
+  .home-header .home-menu {
+    display: block;
+  }
 }
 
 @media (max-width: 380px) {
@@ -446,4 +463,25 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
   width: 30px;
   height: 30px;
   box-shadow: 0 0 0 7px #ffffff21;
+}
+
+.home-feature {
+  display: block;
+  min-height: 100%;
+  color: var(--text);
+  text-decoration: none;
+  background: linear-gradient(145deg, #36202c, var(--panel) 72%);
+}
+
+.home-feature:hover {
+  border-color: var(--accent);
+}
+
+.home-feature h3 {
+  margin: 0 0 8px;
+}
+
+.home-feature p {
+  margin: 0;
+  color: var(--muted);
 }
