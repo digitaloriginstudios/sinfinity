@@ -9,9 +9,9 @@ test('creator pages share the header and keep the correct section active', async
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
   const routes = [
-    ['/', null],
-    ['/index.html', null],
-    ['/creator/index.html', null],
+    ['/', '/'],
+    ['/index.html', '/'],
+    ['/creator/index.html', '/'],
     ['/videos', '/videos'],
     ['/creator-portal', '/creator-portal'],
     ['/live-cams', '/live-cams'],
@@ -29,7 +29,7 @@ test('creator pages share the header and keep the correct section active', async
     ['/missing', null],
   ];
   const destinations = [
-    '/videos', '/creator-portal', '/live-cams',
+    '/', '/videos', '/creator-portal', '/live-cams',
     '/image-hub', '/legal-and-safety', '/account',
   ];
 
@@ -51,7 +51,7 @@ test('creator pages share the header and keep the correct section active', async
         assert.deepEqual(links.map(link => link[1]), destinations, route);
         assert.deepEqual(
           links.filter(link => link[2]).map(link => [link[1], link[2]]),
-          current ? [[current, route === current ? 'page' : 'location']] : [],
+          current ? [[current, route === current || current === '/' ? 'page' : 'location']] : [],
           route,
         );
       }

@@ -1,4 +1,5 @@
 const sections = [
+  ['/', 'Home'],
   ['/videos', 'Videos'],
   ['/creator-portal', 'Creator Portal'],
   ['/live-cams', 'Live Cams'],
@@ -19,15 +20,15 @@ const parentSections = new Map([
 ]);
 
 export function renderSiteHeader(html, route) {
-  const current = parentSections.get(route) ?? route;
+  const page = route === '/index.html' || route === '/creator/index.html' ? '/' : route;
+  const current = parentSections.get(page) ?? page;
   const links = sections.map(([href, label]) => {
-    const active = href === current ? ` aria-current="${href === route ? 'page' : 'location'}"` : '';
+    const active = href === current ? ` aria-current="${href === page ? 'page' : 'location'}"` : '';
     return `<a href="${href}"${active}>${label}</a>`;
   });
-  const home = ['/', '/index.html', '/creator/index.html'].includes(route) ? ' aria-current="page"' : '';
 
   return html.replace('<!-- site-header -->', () => `<header class="site-header home-header">
-  <a class="brand" href="/"${home}>
+  <a class="brand" href="/">
     <img src="/creator/sinfinity-logo.webp" width="783" height="225" alt="Sinfinity home">
   </a>
   <nav class="home-primary" aria-label="Main navigation">
