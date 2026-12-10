@@ -1,0 +1,2 @@
+# Moderation operations
+Urgent reports concerning minors, coercion or nonconsensual material require immediate restriction and human review. Preserve only necessary evidence under restricted access. Record decisions, reasons, timestamps and reviewer identity. Provide an appeal channel independent of the initial reviewer. Do not expose reporter identity to reported accounts. Require staff MFA and least privilege before enabling any dashboard. Test suspension, revocation, access isolation and audit retention before launch.
