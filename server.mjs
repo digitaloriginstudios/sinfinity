@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import { connectDatabase } from './src/database.mjs';
 import { previewAccounts } from './src/preview-accounts.mjs';
 
-const interactivePages = new Set(['/register', '/login', '/report', '/verify-email']);
+const interactivePages = new Set(['/report', '/verify-email']);
 const previewAssets = new Map([
  ['/verify-email',['creator/verify-email.html','text/html; charset=utf-8']],
  ['/creator/accounts.js',['creator/accounts.js','text/javascript; charset=utf-8']],

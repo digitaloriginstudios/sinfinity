@@ -14,7 +14,26 @@
     <a href="/profile">Profile</a>
   </nav>
 </header>
-<main id="main"><h1>Create an account</h1><p role="status">Registration is not yet enabled. No credentials will be collected in this preview.</p><fieldset disabled><legend>Registration</legend><p><label>Email <input type="email" name="email" required autocomplete="email"></label></p><p><label>Username <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" title="Use 3 to 30 letters, numbers, or underscores" autocomplete="username"></label></p><p><label>Password <input type="password" name="password" required minlength="12" autocomplete="new-password"></label></p><button>Create account</button></fieldset></main>
+<main id="main" class="account-page">
+  <section class="account-card" aria-labelledby="account-title">
+    <h1 id="account-title">Create an account</h1>
+    <p class="account-message" role="status">Registration is currently unavailable.</p>
+    <form method="post" action="/register">
+      <fieldset disabled>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" value="" required maxlength="254" autocomplete="username">
+        <label for="username">Username</label>
+        <input id="username" name="username" value="" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocomplete="nickname" aria-describedby="username-hint">
+        <small id="username-hint">3–30 letters, numbers, or underscores.</small>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required minlength="12" aria-describedby="password-hint" autocomplete="new-password">
+        <small id="password-hint">Use at least 12 characters.</small>
+        <button class="account-submit" type="submit">Create account</button>
+      </fieldset>
+    </form>
+    <p class="account-switch">Already have an account? <a href="/login">Sign in</a>.</p>
+  </section>
+</main>
 <footer class="site-footer">
   <nav aria-label="Safety and privacy">
     <a href="/guidelines">Community guidelines</a>
