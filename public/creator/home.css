@@ -277,3 +277,107 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
     grid-template-columns: 1fr;
   }
 }
+
+.video-library-heading {
+  margin-bottom: 20px;
+}
+
+.video-library-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.video-library-heading p,
+.video-card-copy p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.video-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.video-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.video-categories a:hover {
+  border-color: var(--accent);
+}
+
+.video-category {
+  scroll-margin-top: 20px;
+}
+
+.video-category h2 {
+  margin: 0 0 12px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.video-thumbnail {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  background: radial-gradient(ellipse at 30% 20%, var(--video-tone, #70334a), #1c1520 75%);
+}
+
+.video-category--education { --video-tone: #434d76; }
+.video-category--fitness { --video-tone: #3e6458; }
+.video-category--art-photography { --video-tone: #755539; }
+.video-category--entertainment { --video-tone: #613f79; }
+
+.video-thumbnail span {
+  display: grid;
+  width: 48px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #17101880;
+}
+
+.video-thumbnail span::after {
+  content: "";
+  margin-left: 3px;
+  border-block: 8px solid transparent;
+  border-left: 12px solid #f5eaf1;
+}
+
+.video-card-copy {
+  padding: 14px 16px 16px;
+}
+
+.video-card-copy h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.video-card-copy p {
+  font-size: .875rem;
+}
