@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create an account | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><link rel="stylesheet" href="/creator/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- site-header -->
+<main id="main" class="account-page">
+  <section class="account-card" aria-labelledby="account-title">
+    <h1 id="account-title">Create an account</h1>
+    <p class="account-message" role="status">Registration is currently unavailable.</p>
+    <form method="post" action="/register">
+      <fieldset disabled>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" value="" required maxlength="254" autocomplete="username">
+        <label for="username">Username</label>
+        <input id="username" name="username" value="" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" autocomplete="nickname" aria-describedby="username-hint">
+        <small id="username-hint">3–30 letters, numbers, or underscores.</small>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required minlength="12" aria-describedby="password-hint" autocomplete="new-password">
+        <small id="password-hint">Use at least 12 characters.</small>
+        <button class="account-submit" type="submit">Create account</button>
+      </fieldset>
+    </form>
+    <p class="account-switch">Already have an account? <a href="/login">Sign in</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Safety and privacy">
+    <a href="/guidelines">Community guidelines</a>
+    <a href="/account-safety">Account safety</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/report">Report a concern</a>
+  </nav>
+  <p>Sinfinity · Development preview</p>
+</footer>
+</body>
+</html>

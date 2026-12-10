@@ -1,0 +1,4 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from '../server.mjs';
+test('safety pages have accessible landmarks and do not collect sensitive data',async()=>{const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const base='http://127.0.0.1:'+server.address().port;for(const path of ['/privacy','/account-safety','/guidelines','/report']){const res=await fetch(base+path);assert.equal(res.status,200);const html=await res.text();assert.match(html,/<main id="main">/);assert.match(html,/Skip to content/);assert.doesNotMatch(html,/<form/);if(path==='/report'||path==='/privacy')assert.match(html,/<fieldset disabled>/);}assert.equal((await fetch(base+'/safety/moderation.html')).status,403);}finally{await new Promise(r=>server.close(r));}});

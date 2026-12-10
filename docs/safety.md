@@ -1,0 +1,2 @@
+# Launch blockers
+No public launch until independent age assurance, verified participant consent, reporting and urgent takedown procedures, moderation staffing, privacy impact assessment, security testing and legal review are complete. Verification decisions must originate from authenticated provider responses, never client input. Do not store identity document images. Establish retention, access controls, audit trails and appeals. No coercion or financial exploitation. Current code is a closed service scaffold, not a working verification integration.

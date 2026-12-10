@@ -1,0 +1,2 @@
+# Browser accessibility acceptance criteria
+Before enabling staff access, test keyboard navigation, visible focus, heading order, accessible names, 200% zoom, 320px viewport, reduced motion and contrast. Run axe in a real browser and manually check screen-reader output. Charts must include equivalent text or tables, and unavailable data must not be represented as zero. Verify unauthenticated requests cannot retrieve moderation data. Record browser versions and actual results; markup unit tests alone are not browser accessibility verification.

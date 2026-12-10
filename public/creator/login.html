@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><link rel="stylesheet" href="/creator/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- site-header -->
+<main id="main" class="account-page">
+  <section class="account-card" aria-labelledby="account-title">
+    <h1 id="account-title">Sign in</h1>
+    <p class="account-message" role="status">Sign-in is currently unavailable.</p>
+    <form method="post" action="/login">
+      <fieldset disabled>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" value="" required maxlength="254" autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required autocomplete="current-password">
+        <button class="account-submit" type="submit">Sign in</button>
+      </fieldset>
+    </form>
+    <p class="account-switch">New to Sinfinity? <a href="/register">Create an account</a>.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <nav aria-label="Safety and privacy">
+    <a href="/guidelines">Community guidelines</a>
+    <a href="/account-safety">Account safety</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/report">Report a concern</a>
+  </nav>
+  <p>Sinfinity · Development preview</p>
+</footer>
+</body>
+</html>

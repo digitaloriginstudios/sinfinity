@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Cams | Sinfinity</title>
+  <link rel="stylesheet" href="/safety/theme.css">
+  <link rel="stylesheet" href="/creator/home.css">
+  <link rel="stylesheet" href="/creator/live-cams.css">
+  <script src="/creator/live-cams.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- site-header -->
+<main id="main" class="live-directory">
+  <div class="live-heading">
+    <div>
+      <h1 id="live-title">Live Cams</h1>
+      <p>Preview rooms. Streaming is currently offline.</p>
+    </div>
+    <span class="live-status">0 live</span>
+  </div>
+  <aside class="live-sidebar" aria-label="Room filters" hidden>
+    <fieldset class="live-topics">
+      <legend>Browse rooms</legend>
+        <label><input type="radio" name="room-category" value="All rooms" checked><span>All rooms</span></label>
+        <label><input type="radio" name="room-category" value="Music"><span>Music</span></label>
+        <label><input type="radio" name="room-category" value="Talk"><span>Talk</span></label>
+        <label><input type="radio" name="room-category" value="Art"><span>Art</span></label>
+        <label><input type="radio" name="room-category" value="Performance"><span>Performance</span></label>
+    </fieldset>
+    <label class="live-saved"><input type="checkbox" id="saved-only"> Saved rooms</label>
+  </aside>
+  <section class="live-content" aria-labelledby="live-title">
+    <div class="live-toolbar" hidden>
+      <label class="live-search"><span>Search rooms</span><input type="search" placeholder="Search by room or topic" id="room-search"></label>
+      <label class="live-sort"><span>Sort by</span><select id="room-sort"><option value="featured">Featured</option><option value="name">Name A–Z</option></select></label>
+    </div>
+    <p class="live-results" role="status" hidden></p>
+    <ul class="live-grid" aria-label="Preview rooms">
+      <li class="live-card" data-room="after-hours" data-category="Music" data-tile="1">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>After Hours Studio</strong>
+            <span>Studio sessions</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save After Hours Studio" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="signal-room" data-category="Music" data-tile="2">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Signal Room</strong>
+            <span>Listening party</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Signal Room" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="shared-frame" data-category="Talk" data-tile="3">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Shared Frame</strong>
+            <span>Creator Q&amp;A</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Shared Frame" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="open-mic" data-category="Talk" data-tile="4">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Open Mic Lab</strong>
+            <span>Behind the scenes</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Open Mic Lab" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="soft-focus" data-category="Art" data-tile="5">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Soft Focus Studio</strong>
+            <span>Photography</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Soft Focus Studio" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="set-notes" data-category="Talk" data-tile="6">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Set Notes</strong>
+            <span>Creative conversation</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Set Notes" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="stage-light" data-category="Performance" data-tile="7">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Stage Light</strong>
+            <span>Live set</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Stage Light" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="color-study" data-category="Art" data-tile="8">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Color Study</strong>
+            <span>Illustration</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Color Study" disabled>♡</button>
+      </li>
+      <li class="live-card" data-room="encore" data-category="Performance" data-tile="9">
+        <button type="button" class="room-open" disabled>
+          <span class="room-art" aria-hidden="true"></span>
+          <span class="room-state">Offline</span>
+          <span class="room-info">
+            <strong>Encore Room</strong>
+            <span>Studio rehearsal</span>
+          </span>
+        </button>
+        <button type="button" class="room-save" aria-pressed="false" aria-label="Save Encore Room" disabled>♡</button>
+      </li>
+    </ul>
+    <p class="live-empty" hidden>No rooms match your filters.</p>
+  </section>
+  <dialog class="live-room-dialog" aria-labelledby="room-dialog-title">
+    <h2 id="room-dialog-title"></h2>
+    <p>This room is a preview. There’s no live stream to watch.</p>
+    <button type="button" id="room-close">Close</button>
+  </dialog>
+</main>
+<footer>Sinfinity · Development preview</footer>
+</body>
+</html>
