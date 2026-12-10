@@ -1,6 +1,14 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import { connectDatabase } from './src/database.mjs';
+import { previewAccounts } from './src/preview-accounts.mjs';
+
+const interactivePages = new Set(['/register', '/login', '/report', '/verify-email']);
+const previewAssets = new Map([
+ ['/verify-email',['creator/verify-email.html','text/html; charset=utf-8']],
+ ['/creator/accounts.js',['creator/accounts.js','text/javascript; charset=utf-8']],
+]);
 const assets=new Map([
  ['/privacy',['creator/privacy.html','text/html; charset=utf-8']],
  ['/account-safety',['creator/account-safety.html','text/html; charset=utf-8']],
@@ -21,7 +29,8 @@ const assets=new Map([
  ['/safety/theme.css',['safety/theme.css','text/css; charset=utf-8']],
  ['/safety/shield.svg',['safety/shield.svg','image/svg+xml']]
 ]);
-export function createServer(){return http.createServer(async(req,res)=>{
+export function createServer({ accounts } = {}){return http.createServer(async(req,res)=>{
+ res.setHeader('Referrer-Policy','no-referrer');
  res.setHeader('Cache-Control','no-store');
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
@@ -29,13 +38,30 @@ export function createServer(){return http.createServer(async(req,res)=>{
  if(req.method==='GET'&&req.url==='/health'){res.end(JSON.stringify({status:'ok',publicLaunch:false}));return;}
  const pathname=(req.url||'/').split('?')[0];
  const route=pathname==='/'?'/':pathname.replace(/\/+$/,'');
- const asset=assets.get(route);
+ if (accounts && await accounts(req,res,route)) return;
+ const interactive = accounts && interactivePages.has(route);
+ if (interactive) {
+   res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+ }
+ const asset=assets.get(route) ?? (accounts && previewAssets.get(route));
  if((req.method==='GET'||req.method==='HEAD')&&asset){
- try{const body=await readFile(new URL('./public/'+asset[0],import.meta.url));res.setHeader('Content-Type',asset[1]);res.end(req.method==='HEAD'?undefined:body);return;}catch{res.statusCode=503;res.end(JSON.stringify({error:'Preview unavailable'}));return;}
+ try{const body=await readFile(new URL('./public/'+asset[0],import.meta.url));res.setHeader('Content-Type',asset[1]);res.end(req.method==='HEAD'?undefined:interactive ? body.toString().replace('</body>', '<script src="/creator/accounts.js" defer></script></body>') : body);return;}catch{res.statusCode=503;res.end(JSON.stringify({error:'Preview unavailable'}));return;}
  }
  if(/^(\/api(?:\/|$)|\/db(?:\/|$)|\/admin(?:\/|$)|\/safety\/moderation\.html$)/.test(route)){res.statusCode=403;res.end(JSON.stringify({error:'Access denied'}));return;}
  res.statusCode=404;
  res.setHeader('Content-Type','text/html; charset=utf-8');
  res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><link rel="stylesheet" href="/creator/home.css"><header class="site-header"><a class="brand" href="/"><img src="/creator/sinfinity-logo.webp" width="783" height="225" alt="Sinfinity home"></a></header><main><h1>Page not found</h1><p>This page is not available.</p><a href="/">Return to homepage</a></main></html>');
 });}
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)createServer().listen(Number(process.env.PORT||3000),'0.0.0.0');
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+ const env = process.env;
+ try {
+   const db = env.ENABLE_ACCOUNT_PREVIEW === '1' ? await connectDatabase(env) : null;
+   const accounts = db ? previewAccounts(db, env) : undefined;
+   const server = createServer({ accounts });
+   if (db) server.once('close', () => void db.end());
+   server.listen(Number(env.PORT || 3000), '0.0.0.0');
+ } catch {
+   console.error('Unable to start Sinfinity with the configured account preview.');
+   process.exit(1);
+ }
+}
