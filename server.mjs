@@ -1,6 +1,7 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import { adminInterface } from './src/admin.mjs';
 import { connectDatabase } from './src/database.mjs';
 import { previewAccounts } from './src/preview-accounts.mjs';
 import { renderSiteHeader } from './src/site-header.mjs';
@@ -36,9 +37,10 @@ const assets=new Map([
  ['/creator/sinfinity-logo.webp',['creator/sinfinity-logo.webp','image/webp']],
  ['/creator/sinfinity-hero.png',['creator/sinfinity-hero.png','image/png']],
  ['/safety/theme.css',['safety/theme.css','text/css; charset=utf-8']],
+ ['/safety/admin.css',['safety/admin.css','text/css; charset=utf-8']],
  ['/safety/shield.svg',['safety/shield.svg','image/svg+xml']]
 ]);
-export function createServer({ accounts } = {}){return http.createServer(async(req,res)=>{
+export function createServer({ accounts, admin } = {}){return http.createServer(async(req,res)=>{
  res.setHeader('Referrer-Policy','no-referrer');
  res.setHeader('Cache-Control','no-store');
  res.setHeader('X-Content-Type-Options','nosniff');
@@ -47,6 +49,7 @@ export function createServer({ accounts } = {}){return http.createServer(async(r
  if(req.method==='GET'&&req.url==='/health'){res.end(JSON.stringify({status:'ok',publicLaunch:false}));return;}
  const pathname=(req.url||'/').split('?')[0];
  const route=pathname==='/'?'/':pathname.replace(/\/+$/,'');
+ if (admin && await admin(req,res,route)) return;
  if (accounts && await accounts(req,res,route)) return;
  const interactive = accounts && interactivePages.has(route);
  if (route === '/live-cams') {
@@ -95,9 +98,13 @@ export function createServer({ accounts } = {}){return http.createServer(async(r
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
  const env = process.env;
  try {
-   const db = env.ENABLE_ACCOUNT_PREVIEW === '1' ? await connectDatabase(env) : null;
+   const accountEnabled = env.ENABLE_ACCOUNT_PREVIEW === '1';
+   const staffEnabled = env.ENABLE_STAFF_PREVIEW === '1';
+   if (staffEnabled && !accountEnabled) throw new Error('Staff sign-in requires the account service');
+   const db = accountEnabled ? await connectDatabase(env) : null;
    const accounts = db ? previewAccounts(db, env) : undefined;
-   const server = createServer({ accounts });
+   const admin = staffEnabled ? adminInterface(db, env) : undefined;
+   const server = createServer({ accounts, admin });
    if (db) server.once('close', () => void db.end());
    server.listen(Number(env.PORT || 3000), '0.0.0.0');
  } catch {
