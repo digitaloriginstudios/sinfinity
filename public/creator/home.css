@@ -12,3 +12,17 @@ fieldset{border:1px solid var(--border);border-radius:8px;padding:16px}input,tex
   margin-bottom: clamp(24px, 5vw, 56px);
   border-radius: 12px;
 }
+
+.brand {
+  display: block;
+  flex: 0 1 auto;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.brand img {
+  display: block;
+  width: clamp(164px, 22vw, 250px);
+  max-width: 100%;
+  height: auto;
+}

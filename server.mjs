@@ -16,6 +16,7 @@ const assets=new Map([
  ['/creator/index.html',['creator/index.html','text/html; charset=utf-8']],
  ['/home.css',['creator/home.css','text/css; charset=utf-8']],
  ['/creator/home.css',['creator/home.css','text/css; charset=utf-8']],
+ ['/creator/sinfinity-logo.webp',['creator/sinfinity-logo.webp','image/webp']],
  ['/creator/sinfinity-hero.png',['creator/sinfinity-hero.png','image/png']],
  ['/safety/theme.css',['safety/theme.css','text/css; charset=utf-8']],
  ['/safety/shield.svg',['safety/shield.svg','image/svg+xml']]
@@ -35,6 +36,6 @@ export function createServer(){return http.createServer(async(req,res)=>{
  if(/^(\/api(?:\/|$)|\/db(?:\/|$)|\/admin(?:\/|$)|\/safety\/moderation\.html$)/.test(route)){res.statusCode=403;res.end(JSON.stringify({error:'Access denied'}));return;}
  res.statusCode=404;
  res.setHeader('Content-Type','text/html; charset=utf-8');
- res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><main><h1>Page not found</h1><p>This page is not available.</p><a href="/">Return to homepage</a></main></html>');
+ res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found | Sinfinity</title><link rel="stylesheet" href="/safety/theme.css"><link rel="stylesheet" href="/creator/home.css"><header class="site-header"><a class="brand" href="/"><img src="/creator/sinfinity-logo.webp" width="783" height="225" alt="Sinfinity home"></a></header><main><h1>Page not found</h1><p>This page is not available.</p><a href="/">Return to homepage</a></main></html>');
 });}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)createServer().listen(Number(process.env.PORT||3000),'0.0.0.0');
