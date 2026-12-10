@@ -14,7 +14,7 @@
     <a href="/profile">Profile</a>
   </nav>
 </header>
-<main id="main"><h1>Create an account</h1><p role="status">Registration is not yet enabled. No credentials will be collected in this preview.</p><fieldset disabled><legend>Registration</legend><p><label>Email <input type="email" name="email" required autocomplete="email"></label></p><p><label>Username <input name="username" required autocomplete="username"></label></p><p><label>Password <input type="password" name="password" required autocomplete="new-password"></label></p><button>Create account</button></fieldset></main>
+<main id="main"><h1>Create an account</h1><p role="status">Registration is not yet enabled. No credentials will be collected in this preview.</p><fieldset disabled><legend>Registration</legend><p><label>Email <input type="email" name="email" required autocomplete="email"></label></p><p><label>Username <input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" title="Use 3 to 30 letters, numbers, or underscores" autocomplete="username"></label></p><p><label>Password <input type="password" name="password" required minlength="12" autocomplete="new-password"></label></p><button>Create account</button></fieldset></main>
 <footer class="site-footer">
   <nav aria-label="Safety and privacy">
     <a href="/guidelines">Community guidelines</a>

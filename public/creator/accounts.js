@@ -7,8 +7,8 @@ const submit = fieldset.querySelector('button');
 if (action === 'verify-email') history.replaceState(null, '', location.pathname);
 
 const instructions = {
-  register: 'Use your invited email address to create a test account.',
-  login: 'Sign in with your verified test account.',
+  register: 'Create an account with your email, username, and password.',
+  login: 'Sign in with your email and password.',
   report: 'Choose a category to submit a test report. Use test data only.',
 };
 
@@ -32,6 +32,10 @@ if (action === 'verify-email' && !/^[a-f0-9]{64}$/.test(token)) {
   submit.type = 'submit';
   if (action === 'report') fieldset.querySelector('textarea').closest('p').remove();
   if (instructions[action]) status.textContent = instructions[action];
+  if (action === 'login' && new URLSearchParams(location.search).get('registered') === '1') {
+    status.textContent = 'Account created. Sign in with your email and password.';
+    history.replaceState(null, '', location.pathname);
+  }
   fieldset.disabled = false;
 
   form.addEventListener('submit', async event => {
@@ -41,6 +45,10 @@ if (action === 'verify-email' && !/^[a-f0-9]{64}$/.test(token)) {
     try {
       const success = await send(action, input);
       if (success) form.reset();
+      if (success && action === 'register') {
+        location.assign('/login?registered=1');
+        return;
+      }
       if (success && action === 'verify-email') form.hidden = true;
     } catch {
       status.textContent = 'Unable to connect. Try again.';
